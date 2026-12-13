@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-burgundy: #721f24;
+  --color-maroon: #501519;
+  --color-gold: #c49a55;
+  --color-ivory: #fff8ed;
+  --color-cream: #f5e8d4;
+  --color-brown: #38251f;
+  --color-warm-grey: #85756a;
+  --color-soft-beige: #e7d5ba;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-ivory font-sans text-brown antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-serif text-maroon;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-gold ring-offset-2 ring-offset-ivory;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .filigree-divider {
+    @apply mx-auto h-px w-full max-w-5xl bg-gradient-to-r from-transparent via-gold to-transparent;
+  }
+
+  .container-page {
+    @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .surface-card {
+    @apply rounded-lg border border-soft-beige bg-white/70 shadow-card;
+  }
+}
